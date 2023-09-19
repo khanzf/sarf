@@ -62,7 +62,7 @@ function runSarf(this: any) {
       <input type="checkbox" id="mudaif">
 
       <label for="ayn">عين كلمة</label>
-      <select name="ayn" id="ayn" v-model="ayn">
+      <select name="ayn" id="ayn" v-model="ayn" @change="runSarf">
         <option value="ء">ء</option>
         <option value="ب">ب</option>
         <option value="ت">ت</option>
@@ -96,7 +96,7 @@ function runSarf(this: any) {
 
     <p class="kalima">
       <label for="lam">لام كلمة</label>
-      <select name="lam" id="lam" v-model="lam">
+      <select name="lam" id="lam" v-model="lam" @change="runSarf">
         <option value="ء">ء</option>
         <option value="ب">ب</option>
         <option value="ت">ت</option>
