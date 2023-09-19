@@ -11,17 +11,20 @@ let mushtaqat: Record<string, any> = {};
 const sarrafa = ref<string | any>({});
 const qaatala = ref<string | any>({});
 const akrama = ref<string | any>({});
+const taqabbala = ref<string | any>({});
 
 mushtaqat = doSarf(faa.value, ayn.value, lam.value);
 sarrafa.value = mushtaqat["sarrafa"];
 qaatala.value = mushtaqat["qaatala"];
 akrama.value = mushtaqat["akrama"];
+taqabbala.value = mushtaqat["taqabbala"];
 
 function runSarf(this: any) {
   mushtaqat = doSarf(faa.value, ayn.value, lam.value);
   sarrafa.value = mushtaqat["sarrafa"];
   qaatala.value = mushtaqat["qaatala"];
   akrama.value = mushtaqat["akrama"];
+  taqabbala.value = mushtaqat["taqabbala"];
 }
 
 </script>
@@ -146,6 +149,7 @@ function runSarf(this: any) {
   <Bab babname="باب أَكْرَمَ - Form 2" :mushtaq=sarrafa />
   <Bab babname="باب قَاتَلَ - Form 3" :mushtaq=qaatala />
   <Bab babname="باب أَكْرَمَ - Form 4" :mushtaq=akrama />
+  <Bab babname="باب تَقَبَّلَ - Form 5" :mushtaq=taqabbala />
 </template>
 
 <style scoped>
