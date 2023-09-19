@@ -10,6 +10,7 @@ build:
   script:
     - yarn install --frozen-lockfile --check-files --non-interactive
     - yarn build
+    - cp -a dist/. public/
   artifacts:
     paths:
       - public
