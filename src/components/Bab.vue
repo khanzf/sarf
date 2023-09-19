@@ -7,16 +7,11 @@ defineProps<{ babname: string, mushtaq: Record <string, any> }>()
   <h3 class="bab">{{ babname }}</h3>
   <div class="gardanbox">
     <p id="gardan_sarrafa" class="gardan">
-      {{ mushtaq.hazir_madi.word }}
-      {{ mushtaq.hazir_mudari.word }}
-      {{ mushtaq.hazir_masdar.word }}
-      {{ mushtaq.hazir_fail.word }}
-      {{ mushtaq.majhul_madi.word }}
-      {{ mushtaq.majhul_mudari.word }}
-      {{ mushtaq.majhul_masdar.word }}
-      {{ mushtaq.majhul_fail.word }}
-      {{ mushtaq.hazir_amr_0.word }}
-      {{ mushtaq.hazir_nahi_0.word }}
+      {{ mushtaq.hazir_madi.word }} {{ mushtaq.hazir_mudari.word }} {{ mushtaq.hazir_masdar.word }} فَهُوَ {{ mushtaq.hazir_fail.word }}
+      وَ
+      {{ mushtaq.majhul_madi.word }} {{ mushtaq.majhul_mudari.word }} {{ mushtaq.majhul_masdar.word }} فَهُوَ {{ mushtaq.majhul_fail.word }}
+      الْأَمْرُ مِنْهُ {{ mushtaq.hazir_amr_0.word }}
+      النَّهْيُ عَنْهُ لاَ {{ mushtaq.hazir_nahi_0.word }}
     </p>
   </div>
 
