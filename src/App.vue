@@ -10,7 +10,7 @@ const lam = ref("ل");
 let mushtaqat: Record<string, any> = {};
 const sarrafa = ref<string | any>({});
 const qaatala = ref<string | any>({});
-const akrama = ref<string | ayn>({});
+const akrama = ref<string | any>({});
 
 mushtaqat = doSarf(faa.value, ayn.value, lam.value);
 sarrafa.value = mushtaqat["sarrafa"];
