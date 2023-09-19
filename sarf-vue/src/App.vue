@@ -1,0 +1,140 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { doSarf } from './sarf';
+import Bab from './components/Bab.vue'
+
+const faa = ref("ف");
+const ayn = ref("ع");
+const lam = ref("ل");
+
+const mushtaqat = ref({});
+
+function runMe(this: any) {
+  doSarf(faa.value, ayn.value, lam.value);
+}
+
+</script>
+
+<template>
+  <div>
+    <p class="kalima">
+      <label for="faa">فاء كلمة</label>
+      <select name="faa" id="faa" v-model="faa" @change="runMe" >
+        <option value="ء">ء</option>
+        <option value="ب">ب</option>
+        <option value="ت">ت</option>
+        <option value="ث">ث</option>
+        <option value="ج">ج</option>
+        <option value="ح">ح</option>
+        <option value="خ">خ</option>
+        <option value="د">د</option>
+        <option value="ذ">ذ</option>
+        <option value="ر">ر</option>
+        <option value="ز">ز</option>
+        <option value="س">س</option>
+        <option value="ش">ش</option>
+        <option value="ص">ص</option>
+        <option value="ض">ض</option>
+        <option value="ط">ط</option>
+        <option value="ظ">ظ</option>
+        <option value="ع">ع</option>
+        <option value="غ">غ</option>
+        <option value="ف" SELECTED>ف</option>
+        <option value="ق">ق</option>
+        <option value="ك">ك</option>
+        <option value="ل">ل</option>
+        <option value="م">م</option>
+        <option value="ن">ن</option>
+        <option value="و">و</option>
+        <option value="ه">ه</option>
+        <option value="ي">ي</option>
+      </select>
+    </p>
+
+    <p class="kalima">
+
+      <label for="mudaif">مضاعف</label>
+      <input type="checkbox" id="mudaif">
+
+      <label for="ayn">عين كلمة</label>
+      <select name="ayn" id="ayn" v-model="ayn">
+        <option value="ء">ء</option>
+        <option value="ب">ب</option>
+        <option value="ت">ت</option>
+        <option value="ث">ث</option>
+        <option value="ج">ج</option>
+        <option value="ح">ح</option>
+        <option value="خ">خ</option>
+        <option value="د">د</option>
+        <option value="ذ">ذ</option>
+        <option value="ر">ر</option>
+        <option value="ز">ز</option>
+        <option value="س">س</option>
+        <option value="ش">ش</option>
+        <option value="ص">ص</option>
+        <option value="ض">ض</option>
+        <option value="ط">ط</option>
+        <option value="ظ">ظ</option>
+        <option value="ع" SELECTED>ع</option>
+        <option value="غ">غ</option>
+        <option value="ف">ف</option>
+        <option value="ق">ق</option>
+        <option value="ك">ك</option>
+        <option value="ل">ل</option>
+        <option value="م">م</option>
+        <option value="ن">ن</option>
+        <option value="و">و</option>
+        <option value="ه">ه</option>
+        <option value="ي">ي</option>
+      </select>
+    </p>
+
+    <p class="kalima">
+      <label for="lam">لام كلمة</label>
+      <select name="lam" id="lam" v-model="lam">
+        <option value="ء">ء</option>
+        <option value="ب">ب</option>
+        <option value="ت">ت</option>
+        <option value="ث">ث</option>
+        <option value="ج">ج</option>
+        <option value="ح">ح</option>
+        <option value="خ">خ</option>
+        <option value="د">د</option>
+        <option value="ذ">ذ</option>
+        <option value="ر">ر</option>
+        <option value="ز">ز</option>
+        <option value="س">س</option>
+        <option value="ش">ش</option>
+        <option value="ص">ص</option>
+        <option value="ض">ض</option>
+        <option value="ط">ط</option>
+        <option value="ظ">ظ</option>
+        <option value="ع">ع</option>
+        <option value="غ">غ</option>
+        <option value="ف">ف</option>
+        <option value="ق">ق</option>
+        <option value="ك">ك</option>
+        <option value="ل" SELECTED>ل</option>
+        <option value="م">م</option>
+        <option value="ن">ن</option>
+        <option value="و">و</option>
+        <option value="ه">ه</option>
+        <option value="ي">ي</option>
+      </select>
+    </p>
+
+    <p>
+      <label>Talilaat Ruleset Selection</label>
+      <select name="ruleset" id="ruleset">
+        <option value="mandatory" SELECTED>Mandatory Rules Only</option>
+        <option value="optional">Optional Rules Included</option>
+        <option value="disabled">Disable All Rules</option>
+      </select>
+    </p>
+  </div>
+  <Bab babname="باب أَكْرَمَ - Form 2" babtype="sarrafa" :faa=faa :ayn=ayn :lam=lam />
+
+</template>
+
+<style scoped>
+</style>
