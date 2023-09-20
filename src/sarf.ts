@@ -34,6 +34,7 @@ class MushtaqBase {
   word: string;
   form: string;
   munsarif: string;
+  gender: boolean;
 
   faa_locations: Array<number>;
   ayn_locations: Array<number>;
