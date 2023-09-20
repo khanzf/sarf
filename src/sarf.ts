@@ -33,6 +33,7 @@ class MushtaqBase {
   tense: string; 
   word: string;
   form: string;
+  munsarif: string;
 
   faa_locations: Array<number>;
   ayn_locations: Array<number>;
@@ -48,8 +49,11 @@ class MushtaqBase {
     this.faa_locations = [];
     this.ayn_locations = [];
     this.lam_locations = [];
+    this.munsarif = "munsarif";
 
     this.tense = tense;
+
+    this.gender = true; // True = Masculine, False = Feminine
   }
 }
 
@@ -148,6 +152,7 @@ class MushtaqFormThreeQaatala extends MushtaqBase {
         this.faa_locations = [2];
         this.ayn_locations = [5];
         this.lam_locations = [7];
+        this.gender = false;
         break;
       case "hazir_fail":
         this.word = MEEM + DHAMMA + this.faa + FATHA + ALIF + this.ayn + KASRA + this.lam;
@@ -529,6 +534,86 @@ class MushtaqFormEightIjtanaba extends MushtaqBase {
   }
 }
 
+class MushtaqFormNineIhmarra extends MushtaqBase {
+  constructor(faa: string, ayn: string, lam: string, tense: string) {
+    super(faa, ayn, lam, tense);
+    this.buildword();
+  }
+
+  buildword() {
+    // Form Nine - Ihmarra
+    switch(this.tense) {
+      case "hazir_madi":
+        this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + FATHA + this.lam + SHADDA;
+        this.faa_locations = [2];
+        this.ayn_locations = [6];
+        this.lam_locations = [6];
+        break;
+      case "hazir_mudari":
+        this.word = YAH + FATHA + this.faa + SUKOON + this.ayn + FATHA + this.lam + SHADDA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [6];
+        break;
+      case "hazir_masdar":
+      case "majhul_masdar":
+        this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + KASRA + this.lam + FATHA + ALIF + this.lam;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [6, 9];
+        break;
+      case "hazir_fail":
+        this.word = MEEM + DHAMMA + this.faa + SUKOON + this.ayn + FATHA + this.lam + SHADDA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [6];
+        break;
+      case "hazir_amr_0":
+        this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + FATHA + this.lam + SHADDA + FATHA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [6];
+        this.munsarif = "ghayrmunsarif";
+        break;
+      case "hazir_amr_1":
+        this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + FATHA + this.lam + SHADDA + KASRA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [6];
+        this.munsarif = "ghayrmunsarif";
+        break;
+      case "hazir_amr_2":
+        this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + FATHA + this.lam + KASRA + this.lam + SUKOON;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [6, 8];
+        break;
+      case "hazir_nahi_0":
+        this.word = TAH + FATHA + this.faa + SUKOON + this.ayn + FATHA + this.lam + SHADDA + FATHA;
+        this.word = TAH + FATHA + this.faa + SUKOON + this.ayn + FATHA + this.lam + SHADDA + FATHA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [6];
+        this.munsarif = "ghayrmunsarif";
+        break;
+      case "hazir_nahi_1":
+        this.word = TAH + FATHA + this.faa + SUKOON + this.ayn + FATHA + this.lam + SHADDA + KASRA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [6];
+        this.munsarif = "ghayrmunsarif";
+        break;
+      case "hazir_nahi_2":
+        this.word = TAH + FATHA + this.faa + SUKOON + this.ayn + FATHA + this.lam + KASRA + this.lam + SUKOON;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [6, 8];
+        break;
+    }
+  }
+}
+
+
 export function doSarf(faa: string, ayn: string, lam: string): Record <string, any> {
   let mushtaqat: Record <string, any> = {};
   mushtaqat["sarrafa"]   = sarfformTwo_sarrafa(faa, ayn, lam);
@@ -538,6 +623,7 @@ export function doSarf(faa: string, ayn: string, lam: string): Record <string, a
   mushtaqat["taqaabala"] = sarfformSix_taqaabala(faa, ayn, lam);
   mushtaqat["infatara"]  = sarfformSeven_infatara(faa, ayn, lam);
   mushtaqat["ijtanaba"]  = sarfformEight_ijtanaba(faa, ayn, lam);
+  mushtaqat["ihmarra"]   = sarfformNine_ihmarra(faa, ayn, lam);
   return mushtaqat
 }
 
@@ -660,3 +746,24 @@ export function sarfformEight_ijtanaba(faa: string, ayn: string, lam: string): R
 
   return mushtaq;
 }
+
+
+export function sarfformNine_ihmarra(faa: string, ayn: string, lam: string): Record <string, any> {
+  let mushtaq: Record <string, any> = {};
+
+  mushtaq["hazir_madi"]    = new MushtaqFormNineIhmarra(faa, ayn, lam, "hazir_madi");
+  mushtaq["hazir_mudari"]  = new MushtaqFormNineIhmarra(faa, ayn, lam, "hazir_mudari");
+  mushtaq["hazir_masdar"]  = new MushtaqFormNineIhmarra(faa, ayn, lam, "hazir_masdar");
+  mushtaq["hazir_fail"]    = new MushtaqFormNineIhmarra(faa, ayn, lam, "hazir_fail");
+  mushtaq["hazir_amr_0"]   = new MushtaqFormNineIhmarra(faa, ayn, lam, "hazir_amr_0");
+  mushtaq["hazir_amr_1"]   = new MushtaqFormNineIhmarra(faa, ayn, lam, "hazir_amr_1");
+  mushtaq["hazir_amr_2"]   = new MushtaqFormNineIhmarra(faa, ayn, lam, "hazir_amr_2");
+  mushtaq["hazir_nahi_0"]  = new MushtaqFormNineIhmarra(faa, ayn, lam, "hazir_nahi_0");
+  mushtaq["hazir_nahi_1"]  = new MushtaqFormNineIhmarra(faa, ayn, lam, "hazir_nahi_1");
+  mushtaq["hazir_nahi_2"]  = new MushtaqFormNineIhmarra(faa, ayn, lam, "hazir_nahi_2");
+
+  return mushtaq;
+}
+
+
+MushtaqFormNineIhmarra

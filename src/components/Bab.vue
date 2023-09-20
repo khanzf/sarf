@@ -9,9 +9,13 @@ defineProps<{ babname: string, mushtaq: Record <string, any> }>()
     <p id="gardan_sarrafa" class="gardan">
       {{ mushtaq.hazir_madi.word }} {{ mushtaq.hazir_mudari.word }} {{ mushtaq.hazir_masdar.word }} فَهُوَ {{ mushtaq.hazir_fail.word }}
       وَ
-      {{ mushtaq.majhul_madi.word }} {{ mushtaq.majhul_mudari.word }} {{ mushtaq.majhul_masdar.word }} فَهُوَ {{ mushtaq.majhul_fail.word }}
+      <template v-if="mushtaq.majhul_madi">{{ mushtaq.majhul_madi.word }} {{ mushtaq.majhul_mudari.word }} {{ mushtaq.majhul_masdar.word }} فَهُوَ {{ mushtaq.majhul_fail.word }}</template>
       الْأَمْرُ مِنْهُ {{ mushtaq.hazir_amr_0.word }}
+      <template v-if="mushtaq.hazir_amr_1"> وَ {{ mushtaq.hazir_amr_1.word }}</template>
+      <template v-if="mushtaq.hazir_amr_2"> وَ {{ mushtaq.hazir_amr_2.word }}</template>
       النَّهْيُ عَنْهُ لاَ {{ mushtaq.hazir_nahi_0.word }}
+      <template v-if="mushtaq.hazir_amr_1"> وَ لاَ {{ mushtaq.hazir_nahi_1.word }}</template>
+      <template v-if="mushtaq.hazir_amr_2"> وَ لاَ {{ mushtaq.hazir_nahi_2.word }}</template>
     </p>
   </div>
 
