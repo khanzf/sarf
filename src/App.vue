@@ -17,6 +17,7 @@ const infatara = ref<string | any>({});
 const ijtanaba = ref<string | any>({});
 const ihmarra = ref<string | any>({});
 const istansara = ref<string | any>({});
+const ikhshawshana = ref<string | any>({});
 
 mushtaqat = doSarf(faa.value, ayn.value, lam.value);
 sarrafa.value = mushtaqat["sarrafa"];
@@ -28,6 +29,7 @@ infatara.value = mushtaqat["infatara"];
 ijtanaba.value = mushtaqat["ijtanaba"];
 ihmarra.value = mushtaqat["ihmarra"];
 istansara.value = mushtaqat["istansara"];
+ikhshawshana.value = mushtaqat["ikhshawshana"];
 
 function runSarf(this: any) {
   mushtaqat = doSarf(faa.value, ayn.value, lam.value);
@@ -40,6 +42,7 @@ function runSarf(this: any) {
   ijtanaba.value = mushtaqat["ijtanaba"];
   ihmarra.value = mushtaqat["ihmarra"];
   istansara.value = mushtaqat["istansara"];
+  ikhshawshana.value = mushtaqat["ikhshawshana"];
 }
 
 </script>
@@ -170,6 +173,7 @@ function runSarf(this: any) {
   <Bab babname="باب إِجْتَنَبَ - Form 8" :mushtaq=ijtanaba />
   <Bab babname="باب إِحْمَرَّ - Form 9" :mushtaq=ihmarra />
   <Bab babname="باب إِسْتَنْصَرَ - Form 10" :mushtaq=istansara />
+  <Bab babname="باب إِخْشَوْشَنَ" :mushtaq=ikhshawshana />
 
 </template>
 
