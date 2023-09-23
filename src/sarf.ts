@@ -735,13 +735,13 @@ class MushtaqFormIkhshawshana extends MushtaqBase {
         this.lam_locations = [11];
         break;
       case "hazir_amr_0":
-        this.world = HAMZAALIFBOT + KASRA + SIN + SUKOON + TAH + FATHA + this.faa + SUKOON + this.ayn + KASRA + this.lam;
+        this.word = HAMZAALIFBOT + KASRA + SIN + SUKOON + TAH + FATHA + this.faa + SUKOON + this.ayn + KASRA + this.lam;
         this.faa_locations = [6];
         this.ayn_locations = [8];
         this.lam_locations = [10];
         break;
       case "hazir_nahi_0":
-        this.world = TAH + FATHA + SIN + SUKOON + TAH + FATHA + this.faa + SUKOON + this.ayn + KASRA + this.lam;
+        this.word = TAH + FATHA + SIN + SUKOON + TAH + FATHA + this.faa + SUKOON + this.ayn + KASRA + this.lam;
         this.faa_locations = [6];
         this.ayn_locations = [8];
         this.lam_locations = [10];
