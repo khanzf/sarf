@@ -750,18 +750,94 @@ class MushtaqFormIkhshawshana extends MushtaqBase {
   }
 }
 
+class MushtaqFormIdhaamma extends MushtaqBase {
+  constructor(faa: string, ayn: string, lam: string, tense: string) {
+    super(faa, ayn, lam, tense);
+    this.buildword();
+  }
+
+  buildword() {
+    // Form Idhaamma
+    switch(this.tense) {
+      case "hazir_madi":
+        this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + FATHA + ALIF + this.lam + SHADDA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [7];
+        break;
+      case "hazir_mudari":
+        this.word = YAH + FATHA + this.faa + SUKOON + this.ayn + FATHA + ALIF + this.lam + SHADDA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [7];
+        break;
+      case "hazir_masdar":
+      case "majhul_masdar":
+        this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + KASRA + YAH + SUKOON + this.ayn + FATHA + ALIF + this.lam;
+        this.faa_locations = [2];
+        this.ayn_locations = [4, 8];
+        this.lam_locations = [11];
+        break;
+      case "hazir_fail":
+        this.word = MEEM + DHAMMA + this.faa + SUKOON + this.ayn + FATHA + ALIF + this.lam + SHADDA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [7];
+        break;
+      case "hazir_amr_0":
+        this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + FATHA + ALIF + this.lam + SHADDA + FATHA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [7];
+        break;
+      case "hazir_amr_1":
+        this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + FATHA + ALIF + this.lam + SHADDA + KASRA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [7];
+        this.munsarif = "ghayrmunsarif";
+        break;
+      case "hazir_amr_2":
+        this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + FATHA + ALIF + this.lam + KASRA + this.lam + SUKOON;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [7, 9];
+        break;
+      case "hazir_nahi_0":
+        this.word = TAH + FATHA + this.faa + SUKOON + this.ayn + FATHA + ALIF + this.lam + SHADDA + FATHA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [7];
+        break;
+      case "hazir_nahi_1":
+        this.word = TAH + FATHA + this.faa + SUKOON + this.ayn + FATHA + ALIF + this.lam + SHADDA + KASRA;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [7];
+        break;
+      case "hazir_nahi_2":
+        this.word = TAH + FATHA + this.faa + SUKOON + this.ayn + FATHA + ALIF + this.lam + KASRA + this.lam + SUKOON;
+        this.faa_locations = [2];
+        this.ayn_locations = [4];
+        this.lam_locations = [7, 9];
+        break;
+    }
+  }
+}
+
 export function doSarf(faa: string, ayn: string, lam: string): Record <string, any> {
   let mushtaqat: Record <string, any> = {};
-  mushtaqat["sarrafa"]   = sarfformTwo_sarrafa(faa, ayn, lam);
-  mushtaqat["qaatala"]   = sarfformThree_qaatala(faa, ayn, lam);
-  mushtaqat["akrama"]    = sarfformFour_akrama(faa, ayn, lam);
-  mushtaqat["taqabbala"] = sarfformFive_taqabbala(faa, ayn, lam);
-  mushtaqat["taqaabala"] = sarfformSix_taqaabala(faa, ayn, lam);
-  mushtaqat["infatara"]  = sarfformSeven_infatara(faa, ayn, lam);
-  mushtaqat["ijtanaba"]  = sarfformEight_ijtanaba(faa, ayn, lam);
-  mushtaqat["ihmarra"]   = sarfformNine_ihmarra(faa, ayn, lam);
-  mushtaqat["istansara"] = sarfformTen_istansara(faa, ayn, lam);
+  mushtaqat["sarrafa"]      = sarfformTwo_sarrafa(faa, ayn, lam);
+  mushtaqat["qaatala"]      = sarfformThree_qaatala(faa, ayn, lam);
+  mushtaqat["akrama"]       = sarfformFour_akrama(faa, ayn, lam);
+  mushtaqat["taqabbala"]    = sarfformFive_taqabbala(faa, ayn, lam);
+  mushtaqat["taqaabala"]    = sarfformSix_taqaabala(faa, ayn, lam);
+  mushtaqat["infatara"]     = sarfformSeven_infatara(faa, ayn, lam);
+  mushtaqat["ijtanaba"]     = sarfformEight_ijtanaba(faa, ayn, lam);
+  mushtaqat["ihmarra"]      = sarfformNine_ihmarra(faa, ayn, lam);
+  mushtaqat["istansara"]    = sarfformTen_istansara(faa, ayn, lam);
   mushtaqat["ikhshawshana"] = sarfform_ikhshawshana(faa, ayn, lam);
+  mushtaqat["idhaamma"]     = sarfform_idhaamma(faa, ayn, lam);
   return mushtaqat
 }
 
@@ -935,3 +1011,22 @@ export function sarfform_ikhshawshana(faa: string, ayn: string, lam: string): Re
 
   return mushtaq;
 }
+
+export function sarfform_idhaamma(faa: string, ayn: string, lam: string): Record <string, any> {
+  let mushtaq: Record <string, any> = {};
+
+  mushtaq["hazir_madi"]    = new MushtaqFormIdhaamma(faa, ayn, lam, "hazir_madi");
+  mushtaq["hazir_mudari"]  = new MushtaqFormIdhaamma(faa, ayn, lam, "hazir_mudari");
+  mushtaq["hazir_masdar"]  = new MushtaqFormIdhaamma(faa, ayn, lam, "hazir_masdar");
+  mushtaq["hazir_fail"]    = new MushtaqFormIdhaamma(faa, ayn, lam, "hazir_fail");
+  mushtaq["majhul_madi"]   = new MushtaqFormIdhaamma(faa, ayn, lam, "majhul_madi");
+  mushtaq["majhul_mudari"] = new MushtaqFormIdhaamma(faa, ayn, lam, "majhul_mudari");
+  mushtaq["majhul_masdar"] = new MushtaqFormIdhaamma(faa, ayn, lam, "majhul_masdar");
+  mushtaq["majhul_fail"]   = new MushtaqFormIdhaamma(faa, ayn, lam, "majhul_fail");
+  mushtaq["hazir_amr_0"]   = new MushtaqFormIdhaamma(faa, ayn, lam, "hazir_amr_0");
+  mushtaq["hazir_nahi_0"]  = new MushtaqFormIdhaamma(faa, ayn, lam, "hazir_nahi_0");
+
+  return mushtaq;
+}
+
+sarfform_idhaamma
