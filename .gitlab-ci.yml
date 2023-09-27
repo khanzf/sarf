@@ -1,4 +1,4 @@
-image: "node:16-alpine"
+image: "node:latest"
 
 stages:
   - build
@@ -14,6 +14,11 @@ build:
   artifacts:
     paths:
       - public
+
+test:
+  stage: test
+  script:
+    - vitest --watch false
 
 pages:
   stage: deploy
