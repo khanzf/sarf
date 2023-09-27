@@ -840,6 +840,7 @@ class WordsetFormFourAkrama extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
     super(faa, ayn, lam, mushtaq);
     this.buildword();
+    this.talilat();
   }
 
   buildword() {
