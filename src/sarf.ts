@@ -698,44 +698,6 @@ class WordsetBase {
     this.closingRules();
     //}
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 class WordsetFormTwoSarrafa extends WordsetBase {
@@ -963,8 +925,8 @@ class WordsetFormFiveTaqabbala extends WordsetBase {
         break;
       case "hazir_mudari":
         this.word = YAH + FATHA + TAH + FATHA + this.faa + FATHA + this.ayn + FATHA + SHADDA + this.lam;
-        this.faa_locations = [2];
-        this.ayn_locations = [4];
+        this.faa_locations = [4];
+        this.ayn_locations = [6];
         this.lam_locations = [9];
         break;
       case "hazir_masdar":
