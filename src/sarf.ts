@@ -38,7 +38,7 @@ const WAOW = "\u0648";
 const MEEM = "\u0645";
 const NUN = "\u0646";
 
-class WordsetBase {
+export class WordsetBase {
   faa: string;
   ayn: string;
   lam: string;
@@ -72,9 +72,6 @@ class WordsetBase {
 
     this.gender = true; // True = Masculine, False = Feminine
   }
-
-
-
 
   replaceHamza() {
     let hamzacount = (this.faa == HAMZA ? 1 : 0) +
