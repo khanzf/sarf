@@ -16,14 +16,14 @@ build:
 
 test:
   stage: test
-  depends:
+  dependencies:
     - build
   script:
     - vitest --watch false
 
 pages:
   stage: deploy
-  depends:
+  dependencies:
     - build
   script:
     - cp -a dist/. public/
