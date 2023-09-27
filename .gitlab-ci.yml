@@ -1,14 +1,23 @@
 image: "node:latest"
 
 stages:
+  - install
   - build
   - test
   - deploy
 
+cache:
+  paths:
+    - node_modules/
+
+install:
+  stage: install
+  script:
+    - yarn install --frozen-lockfile --check-files --non-interactive
+
 build:
   stage: build
   script:
-    - yarn install --frozen-lockfile --check-files --non-interactive
     - yarn build
   artifacts:
     paths:
