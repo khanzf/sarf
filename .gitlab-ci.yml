@@ -9,6 +9,7 @@ stages:
 cache:
   paths:
     - node_modules/
+    - dist/
 
 install:
   stage: install
