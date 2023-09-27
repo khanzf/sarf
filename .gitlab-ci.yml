@@ -22,9 +22,6 @@ build:
     - install 
   script:
     - yarn build
-  artifacts:
-    paths:
-      - public
 
 test:
   stage: test
