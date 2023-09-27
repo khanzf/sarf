@@ -17,6 +17,16 @@ test("Position checks", () => {
 				console.log("form:", form, "mushtaq:", index, "faa_position:", p);
 				expect(wordset.word[p]).toEqual(faa);
 			}
+			for (const i in wordset.ayn_locations) {
+				let p = wordset.ayn_locations[i];
+				console.log("form:", form, "mushtaq:", index, "ayn_position:", p);
+				expect(wordset.word[p]).toEqual(ayn);
+			}
+			for (const i in wordset.lam_locations) {
+				let p = wordset.lam_locations[i];
+				console.log("form:", form, "mushtaq:", index, "lam_position:", p);
+				expect(wordset.word[p]).toEqual(lam);
+			}
 		}
 	}
 });

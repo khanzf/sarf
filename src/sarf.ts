@@ -864,7 +864,7 @@ class WordsetFormFourAkrama extends WordsetBase {
       case "majhul_masdar":
         this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + FATHA + ALIF + this.lam;
         this.faa_locations = [2];
-        this.ayn_locations = [5];
+        this.ayn_locations = [4];
         this.lam_locations = [7];
         break;
       case "hazir_fail":
@@ -889,7 +889,7 @@ class WordsetFormFourAkrama extends WordsetBase {
         this.word = MEEM + DHAMMA + this.faa + SUKOON + this.ayn + FATHA + this.lam;
         this.faa_locations = [2];
         this.ayn_locations = [4];
-        this.lam_locations = [5];
+        this.lam_locations = [6];
         break;
       case "hazir_amr_0":
         this.word = HAMZAALIF + FATHA + this.faa + SUKOON + this.ayn + KASRA + this.lam;
@@ -1196,7 +1196,7 @@ class WordsetFormNineIhmarra extends WordsetBase {
       case "hazir_madi":
         this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + FATHA + this.lam + SHADDA;
         this.faa_locations = [2];
-        this.ayn_locations = [6];
+        this.ayn_locations = [4];
         this.lam_locations = [6];
         break;
       case "hazir_mudari":
