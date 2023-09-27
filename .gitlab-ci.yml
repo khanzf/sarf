@@ -10,20 +10,23 @@ build:
   script:
     - yarn install --frozen-lockfile --check-files --non-interactive
     - yarn build
-    - cp -a dist/. public/
   artifacts:
     paths:
       - public
 
 test:
   stage: test
+  depends:
+    - build
   script:
     - vitest --watch false
 
 pages:
   stage: deploy
+  depends:
+    - build
   script:
-    - echo 'Pages deployment job'
+    - cp -a dist/. public/
   artifacts:
     paths:
       - public
