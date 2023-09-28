@@ -129,12 +129,6 @@ export class WordsetBase {
       }
     }
   }
-  
-
-
-
-
-
 
   mahmuz_rule2() {
   const rule1regex = /[\u0621\u0623-\u0626]([\u064E-\u0650])[\u0623-\u0627](\u0652|[\u0628-\u064A]|$)/;
@@ -1525,6 +1519,31 @@ class WordsetFormIjlawwadha extends WordsetBase {
   }
 }
 
+function gardanWordEndings(mushtaqat: Record<string, any>) {
+  for (const form in mushtaqat) {
+    for (const mushtaq in mushtaqat[form]) {
+      if (mushtaqat[form][mushtaq].munsarif == "munsarif") {
+        const wordlen = mushtaqat[form][mushtaq].word.length;
+        if (mushtaq.includes("madi")) {
+          mushtaqat[form][mushtaq].word = insertAt(mushtaqat[form][mushtaq].word, wordlen+1, FATHA);
+        } else if (mushtaq.includes("mudari")) {
+          mushtaqat[form][mushtaq]["word"] = insertAt(mushtaqat[form][mushtaq].word, wordlen+1, DHAMMA);
+        } else if (mushtaq.includes("masdar")) {
+          mushtaqat[form][mushtaq].word = insertAt(mushtaqat[form][mushtaq].word, wordlen+1, FATHATAYN);
+          if (mushtaqat[form][mushtaq]["gender"] == true)  { // Masculine
+            mushtaqat[form][mushtaq].word = insertAt(mushtaqat[form][mushtaq].word, wordlen+2,  ALIF);
+          }
+        } else if (mushtaq.includes("amr") || mushtaq.includes("nahi")) {
+          mushtaqat[form][mushtaq].word = insertAt(mushtaqat[form][mushtaq].word, wordlen+1, SUKOON);
+        } else if (mushtaq.includes("fail")) {
+          mushtaqat[form][mushtaq].word = insertAt(mushtaqat[form][mushtaq].word, wordlen+1, DHAMMATAYN);
+        }
+      }
+    }
+  }
+  return mushtaqat;
+}
+
 
 export function doSarf(faa: string, ayn: string, lam: string): Record <string, any> {
   let mushtaqat: Record <string, any> = {};
@@ -1540,6 +1559,8 @@ export function doSarf(faa: string, ayn: string, lam: string): Record <string, a
   mushtaqat["ikhshawshana"] = sarfform_ikhshawshana(faa, ayn, lam);
   mushtaqat["idhaamma"]     = sarfform_idhaamma(faa, ayn, lam);
   mushtaqat["ijlawwadha"]   = sarfform_ijlawwadha(faa, ayn, lam);
+
+  mushtaqat = gardanWordEndings(mushtaqat);
   return mushtaqat
 }
 
