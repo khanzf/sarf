@@ -54,13 +54,14 @@ export class WordsetBase {
   ayn_locations: Array<number>;
   lam_locations: Array<number>;
 
-  constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
+  constructor(faa: string, ayn: string, lam: string, mushtaq: string, form: string) {
     this.faa = faa;
     this.ayn = ayn;
     this.lam = lam;
     this.word = "";
     this.form = "";
     this.ruleset = "optional";
+    this.form = form;
 
     this.faa_locations = [];
     this.ayn_locations = [];
@@ -569,15 +570,12 @@ export class WordsetBase {
   /*
   function muatil_rule20(wordset: { [x: string]: any; }, this.form: string, this.mushtaq: string, this.faa: string, this.ayn: string, this.lam: string) {
     if (this.mushtaq.includes("madi") || this.mushtaq.includes("mudari") || this.mushtaq.includes("amr") || this.mushtaq.includes("nahi")) {
-      console.log(this.word);
       for(let q = 6; q < this.word.length; q++) {
-        console.log(q);
         if (this.word[q] == WAOW && (
           this.word[q] != DHAMMA ||
           !(this.word[q-1] == SUKOON && this.word[q-1] == WAOW)
           )
         ) {
-          console.log(this.word[q]);
           this.word = replaceAt(this.word, q, YAH);
         }
       }
@@ -650,14 +648,12 @@ export class WordsetBase {
 
   }
 
-
   earlyRules() {
     this.muatil_rule4();
     this.muatil_rule6();
     this.muatil_rule10();
   }
   
-
   idgham() {
     const idghamregex = /([\u0627-\u064A])\u0652\1[\u064B-\u0650]/;
 
@@ -693,7 +689,7 @@ export class WordsetBase {
 
 class WordsetFormTwoSarrafa extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "sarrafa");
     this.buildword();
     this.talilat();
   }
@@ -762,7 +758,7 @@ class WordsetFormTwoSarrafa extends WordsetBase {
 
 class WordsetFormThreeQaatala extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "qaatala");
     this.buildword();
     this.talilat();
   }
@@ -832,13 +828,12 @@ class WordsetFormThreeQaatala extends WordsetBase {
 
 class WordsetFormFourAkrama extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "akrama");
     this.buildword();
     this.talilat();
   }
 
   buildword() {
-    // Form Four - Akrama
     switch(this.mushtaq) {
       case "hazir_madi":
         this.word = HAMZAALIF + FATHA + this.faa + SUKOON + this.ayn + FATHA + this.lam;
@@ -901,13 +896,12 @@ class WordsetFormFourAkrama extends WordsetBase {
 
 class WordsetFormFiveTaqabbala extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "taqabbala");
     this.buildword();
     this.talilat();
   }
 
   buildword() {
-    // Form Five - Taqabbala
     switch(this.mushtaq) {
       case "hazir_madi":
         this.word = TAH + FATHA + this.faa + FATHA + this.ayn + SHADDA + FATHA + this.lam;
@@ -970,7 +964,7 @@ class WordsetFormFiveTaqabbala extends WordsetBase {
 
 class WordsetFormSixTaqaabala extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "taqaabala");
     this.buildword();
     this.talilat();
   }
@@ -1039,7 +1033,7 @@ class WordsetFormSixTaqaabala extends WordsetBase {
 
 class WordsetFormSevenInfatara extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "infatara");
     this.buildword();
     this.talilat();
   }
@@ -1108,7 +1102,7 @@ class WordsetFormSevenInfatara extends WordsetBase {
 
 class WordsetFormEightIjtanaba extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "ijtanaba");
     this.buildword();
     this.talilat();
   }
@@ -1177,7 +1171,7 @@ class WordsetFormEightIjtanaba extends WordsetBase {
 
 class WordsetFormNineIhmarra extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "ihmarra");
     this.buildword();
     this.talilat();
   }
@@ -1257,7 +1251,7 @@ class WordsetFormNineIhmarra extends WordsetBase {
 
 class WordsetFormTenIstansara extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "istansara");
     this.buildword();
     this.talilat();
   }
@@ -1326,7 +1320,7 @@ class WordsetFormTenIstansara extends WordsetBase {
 
 class WordsetFormIkhshawshana extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "ikhshawshana");
     this.buildword();
     this.talilat();
   }
@@ -1395,7 +1389,7 @@ class WordsetFormIkhshawshana extends WordsetBase {
 
 class WordsetFormIdhaamma extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "idhaamma");
     this.buildword();
     this.talilat();
   }
@@ -1416,7 +1410,6 @@ class WordsetFormIdhaamma extends WordsetBase {
         this.lam_locations = [7];
         break;
       case "hazir_masdar":
-      case "majhul_masdar":
         this.word = HAMZAALIFBOT + KASRA + this.faa + SUKOON + this.ayn + KASRA + YAH + SUKOON + this.ayn + FATHA + ALIF + this.lam;
         this.faa_locations = [2];
         this.ayn_locations = [4, 8];
@@ -1472,7 +1465,7 @@ class WordsetFormIdhaamma extends WordsetBase {
 
 class WordsetFormIjlawwadha extends WordsetBase {
   constructor(faa: string, ayn: string, lam: string, mushtaq: string) {
-    super(faa, ayn, lam, mushtaq);
+    super(faa, ayn, lam, mushtaq, "ijlawwadha");
     this.buildword();
     this.talilat();
   }
@@ -1742,10 +1735,6 @@ export function sarfform_idhaamma(faa: string, ayn: string, lam: string): Record
   mushtaq["hazir_mudari"]  = new WordsetFormIdhaamma(faa, ayn, lam, "hazir_mudari");
   mushtaq["hazir_masdar"]  = new WordsetFormIdhaamma(faa, ayn, lam, "hazir_masdar");
   mushtaq["hazir_fail"]    = new WordsetFormIdhaamma(faa, ayn, lam, "hazir_fail");
-  mushtaq["majhul_madi"]   = new WordsetFormIdhaamma(faa, ayn, lam, "majhul_madi");
-  mushtaq["majhul_mudari"] = new WordsetFormIdhaamma(faa, ayn, lam, "majhul_mudari");
-  mushtaq["majhul_masdar"] = new WordsetFormIdhaamma(faa, ayn, lam, "majhul_masdar");
-  mushtaq["majhul_fail"]   = new WordsetFormIdhaamma(faa, ayn, lam, "majhul_fail");
   mushtaq["hazir_amr_0"]   = new WordsetFormIdhaamma(faa, ayn, lam, "hazir_amr_0");
   mushtaq["hazir_nahi_0"]  = new WordsetFormIdhaamma(faa, ayn, lam, "hazir_nahi_0");
 
