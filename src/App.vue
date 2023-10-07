@@ -186,4 +186,13 @@ function runSarf(this: any) {
 </template>
 
 <style scoped>
+h1 {
+  font-family: 'Amiri Quran', serif;
+}
+
+select, option {
+  font-family: 'Amiri', serif;
+  text-align: right;
+  font-size: 30px;
+}
 </style>

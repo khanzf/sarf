@@ -40,13 +40,14 @@ h3.bab {
   border-top: 0px;
   margin-bottom: 0px;
   margin-top: 30px;
+  line-height: normal;
 }
 
 p.gardan {
   font-family: 'Amiri Quran', serif;
   text-align: right;
   font-size: 35px;
+  line-height: normal;
+
 }
-
-
 </style>
