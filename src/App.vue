@@ -35,6 +35,24 @@ ikhshawshana.value = mushtaqat["ikhshawshana"];
 idhaamma.value = mushtaqat["idhaamma"];
 ijlawwadha.value = mushtaqat["ijlawwadha"];
 
+function changeUrl() {
+  let changedUrl = window.location.href.split('?')[0] + "?";
+
+  if (faa.value !== null && faa.value != "ف") {
+    changedUrl += 'f=' + faa.value;
+
+  }
+  if (ayn.value !== null && ayn.value != "ع") {
+    changedUrl += '&a=' + ayn.value;
+  }
+  if (lam.value !== null && lam.value != "ل") {
+    changedUrl += '&l=' + lam.value;
+  }
+
+  window.history.replaceState(null, "", changedUrl);
+}
+
+
 function runSarf(this: any) {
   mushtaqat = doSarf(faa.value, ayn.value, lam.value);
   sarrafa.value = mushtaqat["sarrafa"];
@@ -49,6 +67,7 @@ function runSarf(this: any) {
   ikhshawshana.value = mushtaqat["ikhshawshana"];
   idhaamma.value = mushtaqat["idhaamma"];
   ijlawwadha.value = mushtaqat["ijlawwadha"];
+  changeUrl();
 }
 
 </script>
