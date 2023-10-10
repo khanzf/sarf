@@ -1,75 +1,68 @@
-<script setup lang="ts">
-import { ref } from 'vue'
+<script lang="ts">
 import { doSarf } from './sarf';
 import Bab from './components/Bab.vue'
 
-const faa = ref("ف");
-const ayn = ref("ع");
-const lam = ref("ل");
+export default {
+  data() {
+    return {
+      faa: 'ف',
+      ayn: 'ع',
+      lam: 'ل',
+      sarrafa: <string | any>({}),
+      qaatala: <string | any>({}),
+      akrama: <string | any>({}),
+      taqabbala: <string | any>({}),
+      taqaabala: <string | any>({}),
+      infatara: <string | any>({}),
+      ijtanaba: <string | any>({}),
+      ihmarra: <string | any>({}),
+      istansara: <string | any>({}),
+      ikhshawshana: <string | any>({}),
+      idhaamma: <string | any>({}),
+      ijlawwadha: <string | any>({})
+    }
+  },
+  methods: {
+    changeUrl() {
+      let changedUrl = window.location.href.split('?')[0] + "?";
 
-let mushtaqat: Record<string, any> = {};
-const sarrafa = ref<string | any>({});
-const qaatala = ref<string | any>({});
-const akrama = ref<string | any>({});
-const taqabbala = ref<string | any>({});
-const taqaabala = ref<string | any>({});
-const infatara = ref<string | any>({});
-const ijtanaba = ref<string | any>({});
-const ihmarra = ref<string | any>({});
-const istansara = ref<string | any>({});
-const ikhshawshana = ref<string | any>({});
-const idhaamma = ref<string | any>({});
-const ijlawwadha = ref<string |any>({});
+      if (this.faa !== null && this.faa != "ف") {
+        changedUrl += 'f=' + this.faa;
 
-mushtaqat = doSarf(faa.value, ayn.value, lam.value);
-sarrafa.value = mushtaqat["sarrafa"];
-qaatala.value = mushtaqat["qaatala"];
-akrama.value = mushtaqat["akrama"];
-taqabbala.value = mushtaqat["taqabbala"];
-taqaabala.value = mushtaqat["taqaabala"];
-infatara.value = mushtaqat["infatara"];
-ijtanaba.value = mushtaqat["ijtanaba"];
-ihmarra.value = mushtaqat["ihmarra"];
-istansara.value = mushtaqat["istansara"];
-ikhshawshana.value = mushtaqat["ikhshawshana"];
-idhaamma.value = mushtaqat["idhaamma"];
-ijlawwadha.value = mushtaqat["ijlawwadha"];
+      }
+      if (this.ayn !== null && this.ayn != "ع") {
+        changedUrl += '&a=' + this.ayn;
+      }
+      if (this.lam !== null && this.lam != "ل") {
+        changedUrl += '&l=' + this.lam;
+      }
 
-function changeUrl() {
-  let changedUrl = window.location.href.split('?')[0] + "?";
-
-  if (faa.value !== null && faa.value != "ف") {
-    changedUrl += 'f=' + faa.value;
-
+      window.history.replaceState(null, "", changedUrl);
+    },
+    runSarf() {
+      let mushtaqat = doSarf(this.faa, this.ayn, this.lam);
+      this.sarrafa = mushtaqat["sarrafa"];
+      this.qaatala = mushtaqat["qaatala"];
+      this.akrama = mushtaqat["akrama"];
+      this.taqabbala = mushtaqat["taqabbala"];
+      this.taqaabala = mushtaqat["taqaabala"];
+      this.infatara = mushtaqat["infatara"];
+      this.ijtanaba = mushtaqat["ijtanaba"];
+      this.ihmarra = mushtaqat["ihmarra"];
+      this.istansara = mushtaqat["istansara"];
+      this.ikhshawshana = mushtaqat["ikhshawshana"];
+      this.idhaamma = mushtaqat["idhaamma"];
+      this.ijlawwadha = mushtaqat["ijlawwadha"];
+      this.changeUrl();
+    }
+  },
+  beforeMount() {
+    this.runSarf();
+  },
+  components: {
+    Bab,
   }
-  if (ayn.value !== null && ayn.value != "ع") {
-    changedUrl += '&a=' + ayn.value;
-  }
-  if (lam.value !== null && lam.value != "ل") {
-    changedUrl += '&l=' + lam.value;
-  }
-
-  window.history.replaceState(null, "", changedUrl);
 }
-
-
-function runSarf(this: any) {
-  mushtaqat = doSarf(faa.value, ayn.value, lam.value);
-  sarrafa.value = mushtaqat["sarrafa"];
-  qaatala.value = mushtaqat["qaatala"];
-  akrama.value = mushtaqat["akrama"];
-  taqabbala.value = mushtaqat["taqabbala"];
-  taqaabala.value = mushtaqat["taqaabala"];
-  infatara.value = mushtaqat["infatara"];
-  ijtanaba.value = mushtaqat["ijtanaba"];
-  ihmarra.value = mushtaqat["ihmarra"];
-  istansara.value = mushtaqat["istansara"];
-  ikhshawshana.value = mushtaqat["ikhshawshana"];
-  idhaamma.value = mushtaqat["idhaamma"];
-  ijlawwadha.value = mushtaqat["ijlawwadha"];
-  changeUrl();
-}
-
 </script>
 
 <template>
