@@ -58,7 +58,6 @@ export default {
     }
   },
   beforeMount() {
-    this.faa = "Test";
     if (this.$route.query.f !== undefined && this.$route.query.f !== null) {
       this.faa = String(this.$route.query.f);
     }
