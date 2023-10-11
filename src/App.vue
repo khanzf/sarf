@@ -57,6 +57,15 @@ export default {
     }
   },
   beforeMount() {
+    if (this.$route.query.f !== undefined && this.$route.query.f !== null) {
+      this.faa = this.$route.query.f;
+    }
+    if (this.$route.query.a !== undefined && this.$route.query.a !== null) {
+      this.ayn = this.$route.query.a;
+    }
+    if (this.$route.query.l !== undefined && this.$route.query.l !== null) {
+      this.lam = this.$route.query.l;
+    }
     this.runSarf();
   },
   components: {
