@@ -1,6 +1,7 @@
 <script lang="ts">
 import { doSarf } from './sarf';
 import Bab from './components/Bab.vue'
+import { routeLocationKey } from 'vue-router';
 
 export default {
   data() {
@@ -57,14 +58,15 @@ export default {
     }
   },
   beforeMount() {
+    this.faa = "Test";
     if (this.$route.query.f !== undefined && this.$route.query.f !== null) {
-      this.faa = this.$route.query.f;
+      this.faa = String(this.$route.query.f);
     }
     if (this.$route.query.a !== undefined && this.$route.query.a !== null) {
-      this.ayn = this.$route.query.a;
+      this.ayn = String(this.$route.query.a);
     }
     if (this.$route.query.l !== undefined && this.$route.query.l !== null) {
-      this.lam = this.$route.query.l;
+      this.lam = String(this.$route.query.l);
     }
     this.runSarf();
   },
