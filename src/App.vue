@@ -192,7 +192,7 @@ export default {
       </select>
     </p>
   </div>
-  <Bab babname="باب أَكْرَمَ - Form 2" :mushtaq=sarrafa />
+  <Bab babname="باب تَفْعِيلَ - Form 2" :mushtaq=sarrafa />
   <Bab babname="باب قَاتَلَ - Form 3" :mushtaq=qaatala />
   <Bab babname="باب أَكْرَمَ - Form 4" :mushtaq=akrama />
   <Bab babname="باب تَقَبَّلَ - Form 5" :mushtaq=taqabbala />
