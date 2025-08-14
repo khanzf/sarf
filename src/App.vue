@@ -77,110 +77,113 @@ export default {
 
 <template>
   <div>
-    <p class="kalima">
-      <label for="faa">فاء كلمة</label>
-      <select name="faa" id="faa" v-model="faa" @change="runSarf" >
-        <option value="ء">ء</option>
-        <option value="ب">ب</option>
-        <option value="ت">ت</option>
-        <option value="ث">ث</option>
-        <option value="ج">ج</option>
-        <option value="ح">ح</option>
-        <option value="خ">خ</option>
-        <option value="د">د</option>
-        <option value="ذ">ذ</option>
-        <option value="ر">ر</option>
-        <option value="ز">ز</option>
-        <option value="س">س</option>
-        <option value="ش">ش</option>
-        <option value="ص">ص</option>
-        <option value="ض">ض</option>
-        <option value="ط">ط</option>
-        <option value="ظ">ظ</option>es
-        <option value="ع">ع</option>
-        <option value="غ">غ</option>
-        <option value="ف" SELECTED>ف</option>
-        <option value="ق">ق</option>
-        <option value="ك">ك</option>
-        <option value="ل">ل</option>
-        <option value="م">م</option>
-        <option value="ن">ن</option>
-        <option value="و">و</option>
-        <option value="ه">ه</option>
-        <option value="ي">ي</option>
-      </select>
-    </p>
+    <div class="dropdown-container">
+      <p class="kalima">
+        <label for="lam">لام كلمة</label>
+        <select name="lam" id="lam" v-model="lam" @change="runSarf">
+          <option value="ء">ء</option>
+          <option value="ب">ب</option>
+          <option value="ت">ت</option>
+          <option value="ث">ث</option>
+          <option value="ج">ج</option>
+          <option value="ح">ح</option>
+          <option value="خ">خ</option>
+          <option value="د">د</option>
+          <option value="ذ">ذ</option>
+          <option value="ر">ر</option>
+          <option value="ز">ز</option>
+          <option value="س">س</option>
+          <option value="ش">ش</option>
+          <option value="ص">ص</option>
+          <option value="ض">ض</option>
+          <option value="ط">ط</option>
+          <option value="ظ">ظ</option>
+          <option value="ع">ع</option>
+          <option value="غ">غ</option>
+          <option value="ف">ف</option>
+          <option value="ق">ق</option>
+          <option value="ك">ك</option>
+          <option value="ل" SELECTED>ل</option>
+          <option value="م">م</option>
+          <option value="ن">ن</option>
+          <option value="و">و</option>
+          <option value="ه">ه</option>
+          <option value="ي">ي</option>
+        </select>
+      </p>
+
+      <p class="kalima">
+        <label for="ayn">عين كلمة</label>
+        <select name="ayn" id="ayn" v-model="ayn" @change="runSarf">
+          <option value="ء">ء</option>
+          <option value="ب">ب</option>
+          <option value="ت">ت</option>
+          <option value="ث">ث</option>
+          <option value="ج">ج</option>
+          <option value="ح">ح</option>
+          <option value="خ">خ</option>
+          <option value="د">د</option>
+          <option value="ذ">ذ</option>
+          <option value="ر">ر</option>
+          <option value="ز">ز</option>
+          <option value="س">س</option>
+          <option value="ش">ش</option>
+          <option value="ص">ص</option>
+          <option value="ض">ض</option>
+          <option value="ط">ط</option>
+          <option value="ظ">ظ</option>
+          <option value="ع" SELECTED>ع</option>
+          <option value="غ">غ</option>
+          <option value="ف">ف</option>
+          <option value="ق">ق</option>
+          <option value="ك">ك</option>
+          <option value="ل">ل</option>
+          <option value="م">م</option>
+          <option value="ن">ن</option>
+          <option value="و">و</option>
+          <option value="ه">ه</option>
+          <option value="ي">ي</option>
+        </select>
+      </p>
+
+      <p class="kalima">
+        <label for="faa">فاء كلمة</label>
+        <select name="faa" id="faa" v-model="faa" @change="runSarf" >
+          <option value="ء">ء</option>
+          <option value="ب">ب</option>
+          <option value="ت">ت</option>
+          <option value="ث">ث</option>
+          <option value="ج">ج</option>
+          <option value="ح">ح</option>
+          <option value="خ">خ</option>
+          <option value="د">د</option>
+          <option value="ذ">ذ</option>
+          <option value="ر">ر</option>
+          <option value="ز">ز</option>
+          <option value="س">س</option>
+          <option value="ش">ش</option>
+          <option value="ص">ص</option>
+          <option value="ض">ض</option>
+          <option value="ط">ط</option>
+          <option value="ظ">ظ</option>es
+          <option value="ع">ع</option>
+          <option value="غ">غ</option>
+          <option value="ف" SELECTED>ف</option>
+          <option value="ق">ق</option>
+          <option value="ك">ك</option>
+          <option value="ل">ل</option>
+          <option value="م">م</option>
+          <option value="ن">ن</option>
+          <option value="و">و</option>
+          <option value="ه">ه</option>
+          <option value="ي">ي</option>
+        </select>
+      </p>
+    </div>
 
     <p class="kalima">
-
       <label for="mudaif">مضاعف</label>
       <input type="checkbox" id="mudaif">
-
-      <label for="ayn">عين كلمة</label>
-      <select name="ayn" id="ayn" v-model="ayn" @change="runSarf">
-        <option value="ء">ء</option>
-        <option value="ب">ب</option>
-        <option value="ت">ت</option>
-        <option value="ث">ث</option>
-        <option value="ج">ج</option>
-        <option value="ح">ح</option>
-        <option value="خ">خ</option>
-        <option value="د">د</option>
-        <option value="ذ">ذ</option>
-        <option value="ر">ر</option>
-        <option value="ز">ز</option>
-        <option value="س">س</option>
-        <option value="ش">ش</option>
-        <option value="ص">ص</option>
-        <option value="ض">ض</option>
-        <option value="ط">ط</option>
-        <option value="ظ">ظ</option>
-        <option value="ع" SELECTED>ع</option>
-        <option value="غ">غ</option>
-        <option value="ف">ف</option>
-        <option value="ق">ق</option>
-        <option value="ك">ك</option>
-        <option value="ل">ل</option>
-        <option value="م">م</option>
-        <option value="ن">ن</option>
-        <option value="و">و</option>
-        <option value="ه">ه</option>
-        <option value="ي">ي</option>
-      </select>
-    </p>
-
-    <p class="kalima">
-      <label for="lam">لام كلمة</label>
-      <select name="lam" id="lam" v-model="lam" @change="runSarf">
-        <option value="ء">ء</option>
-        <option value="ب">ب</option>
-        <option value="ت">ت</option>
-        <option value="ث">ث</option>
-        <option value="ج">ج</option>
-        <option value="ح">ح</option>
-        <option value="خ">خ</option>
-        <option value="د">د</option>
-        <option value="ذ">ذ</option>
-        <option value="ر">ر</option>
-        <option value="ز">ز</option>
-        <option value="س">س</option>
-        <option value="ش">ش</option>
-        <option value="ص">ص</option>
-        <option value="ض">ض</option>
-        <option value="ط">ط</option>
-        <option value="ظ">ظ</option>
-        <option value="ع">ع</option>
-        <option value="غ">غ</option>
-        <option value="ف">ف</option>
-        <option value="ق">ق</option>
-        <option value="ك">ك</option>
-        <option value="ل" SELECTED>ل</option>
-        <option value="م">م</option>
-        <option value="ن">ن</option>
-        <option value="و">و</option>
-        <option value="ه">ه</option>
-        <option value="ي">ي</option>
-      </select>
     </p>
 
     <p>
@@ -216,5 +219,16 @@ select, option {
   font-family: 'Amiri', serif;
   text-align: right;
   font-size: 30px;
+}
+
+.dropdown-container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  justify-content: center;
+}
+
+.dropdown-container .kalima {
+  margin: 0;
 }
 </style>
