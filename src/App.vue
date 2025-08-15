@@ -315,7 +315,7 @@ select {
 }
 
 .results-section .bab-container {
-  padding: 1.5rem;
+  padding: 2rem;
   width: 100%;
   box-sizing: border-box;
 }
@@ -375,7 +375,7 @@ select {
   }
 
   .results-section .bab-container {
-    padding: 1rem;
+    padding: 1.5rem;
     margin: 0;
   }
 }
