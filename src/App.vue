@@ -297,30 +297,55 @@ select {
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .dropdown-container {
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
+    direction: rtl;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
   }
 
   .dropdown-container .kalima {
-    width: 80%; /* Adjust width for better alignment */
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
+    text-align: center;
+  }
+
+  .dropdown-container .kalima label {
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
   }
 
   select, option {
-    font-size: 1em;
+    font-size: 0.9em;
+    width: 100%;
+    max-width: 75px;
+    padding: 0.4rem 0.2rem;
+    text-align: center;
   }
 
   .container {
-    margin: 10px;
-    padding: 15px;
+    margin: 5px;
+    padding: 10px;
+    width: calc(100vw - 10px);
+    box-sizing: border-box;
   }
 
   .input-section {
-    gap: 15px;
+    gap: 10px;
+    width: 100%;
+    padding: 0;
   }
 
   .results-section {
-    grid-template-columns: 1fr; /* Single column on smaller screens */
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
   }
 }
 </style>
