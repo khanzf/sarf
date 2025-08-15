@@ -197,9 +197,9 @@ p.gardan {
   }
   
   .card, .controls-container {
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.85);
     color: #1a1a1a;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(25, 118, 210, 0.2);
   }
   
   h1, h3.bab {
