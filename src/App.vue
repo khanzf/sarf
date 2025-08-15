@@ -198,18 +198,42 @@ export default {
     </div>
 
     <div class="results-section">
-      <Bab babname="باب تَفْعِيلَ - Form 2" :mushtaq=sarrafa />
-      <Bab babname="باب قَاتَلَ - Form 3" :mushtaq=qaatala />
-      <Bab babname="باب أَكْرَمَ - Form 4" :mushtaq=akrama />
-      <Bab babname="باب تَقَبَّلَ - Form 5" :mushtaq=taqabbala />
-      <Bab babname="باب تَقَابَلَ - Form 6" :mushtaq=taqaabala />
-      <Bab babname="باب إِنْفَطَرَ - Form 7" :mushtaq=infatara />
-      <Bab babname="باب إِجْتَنَبَ - Form 8" :mushtaq=ijtanaba />
-      <Bab babname="باب إِحْمَرَّ - Form 9" :mushtaq=ihmarra />
-      <Bab babname="باب إِسْتَنْصَرَ - Form 10" :mushtaq=istansara />
-      <Bab babname="باب إِخْشَوْشَنَ" :mushtaq=ikhshawshana />
-      <Bab babname="باب إِدْهَامَّ" :mushtaq=idhaamma />
-      <Bab babname="باب إِجْلَوَّذَ" :mushtaq=ijlawwadha />
+      <div class="bab-container">
+        <Bab babname="باب تَفْعِيلَ - Form 2" :mushtaq=sarrafa />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب قَاتَلَ - Form 3" :mushtaq=qaatala />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب أَكْرَمَ - Form 4" :mushtaq=akrama />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب تَقَبَّلَ - Form 5" :mushtaq=taqabbala />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب تَقَابَلَ - Form 6" :mushtaq=taqaabala />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب إِنْفَطَرَ - Form 7" :mushtaq=infatara />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب إِجْتَنَبَ - Form 8" :mushtaq=ijtanaba />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب إِحْمَرَّ - Form 9" :mushtaq=ihmarra />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب إِسْتَنْصَرَ - Form 10" :mushtaq=istansara />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب إِخْشَوْشَنَ" :mushtaq=ikhshawshana />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب إِدْهَامَّ" :mushtaq=idhaamma />
+      </div>
+      <div class="bab-container">
+        <Bab babname="باب إِجْلَوَّذَ" :mushtaq=ijlawwadha />
+      </div>
     </div>
   </div>
 
@@ -289,9 +313,21 @@ select {
 .results-section {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
   justify-content: center;
+  padding: 1rem 0;
+}
+
+.results-section .bab-container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Responsive adjustments */
@@ -344,8 +380,14 @@ select {
 
   .results-section {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 1rem;
     width: 100%;
+    padding: 0.5rem 0;
+  }
+
+  .results-section .bab-container {
+    padding: 1rem;
+    margin: 0;
   }
 }
 </style>
