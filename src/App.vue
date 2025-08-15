@@ -76,149 +76,187 @@ export default {
 </script>
 
 <template>
-  <div>
-    <div class="dropdown-container">
-      <p class="kalima">
-        <label for="lam">لام كلمة</label>
-        <select name="lam" id="lam" v-model="lam" @change="runSarf">
-          <option value="ء">ء</option>
-          <option value="ب">ب</option>
-          <option value="ت">ت</option>
-          <option value="ث">ث</option>
-          <option value="ج">ج</option>
-          <option value="ح">ح</option>
-          <option value="خ">خ</option>
-          <option value="د">د</option>
-          <option value="ذ">ذ</option>
-          <option value="ر">ر</option>
-          <option value="ز">ز</option>
-          <option value="س">س</option>
-          <option value="ش">ش</option>
-          <option value="ص">ص</option>
-          <option value="ض">ض</option>
-          <option value="ط">ط</option>
-          <option value="ظ">ظ</option>
-          <option value="ع">ع</option>
-          <option value="غ">غ</option>
-          <option value="ف">ف</option>
-          <option value="ق">ق</option>
-          <option value="ك">ك</option>
-          <option value="ل" SELECTED>ل</option>
-          <option value="م">م</option>
-          <option value="ن">ن</option>
-          <option value="و">و</option>
-          <option value="ه">ه</option>
-          <option value="ي">ي</option>
-        </select>
-      </p>
+  <div class="container">
+    <div class="input-section">
+      <div class="dropdown-container">
+        <p class="kalima">
+          <label for="lam">لام كلمة</label>
+          <select name="lam" id="lam" v-model="lam" @change="runSarf">
+            <option value="ء">ء</option>
+            <option value="ب">ب</option>
+            <option value="ت">ت</option>
+            <option value="ث">ث</option>
+            <option value="ج">ج</option>
+            <option value="ح">ح</option>
+            <option value="خ">خ</option>
+            <option value="د">د</option>
+            <option value="ذ">ذ</option>
+            <option value="ر">ر</option>
+            <option value="ز">ز</option>
+            <option value="س">س</option>
+            <option value="ش">ش</option>
+            <option value="ص">ص</option>
+            <option value="ض">ض</option>
+            <option value="ط">ط</option>
+            <option value="ظ">ظ</option>
+            <option value="ع">ع</option>
+            <option value="غ">غ</option>
+            <option value="ف">ف</option>
+            <option value="ق">ق</option>
+            <option value="ك">ك</option>
+            <option value="ل" SELECTED>ل</option>
+            <option value="م">م</option>
+            <option value="ن">ن</option>
+            <option value="و">و</option>
+            <option value="ه">ه</option>
+            <option value="ي">ي</option>
+          </select>
+        </p>
+
+        <p class="kalima">
+          <label for="ayn">عين كلمة</label>
+          <select name="ayn" id="ayn" v-model="ayn" @change="runSarf">
+            <option value="ء">ء</option>
+            <option value="ب">ب</option>
+            <option value="ت">ت</option>
+            <option value="ث">ث</option>
+            <option value="ج">ج</option>
+            <option value="ح">ح</option>
+            <option value="خ">خ</option>
+            <option value="د">د</option>
+            <option value="ذ">ذ</option>
+            <option value="ر">ر</option>
+            <option value="ز">ز</option>
+            <option value="س">س</option>
+            <option value="ش">ش</option>
+            <option value="ص">ص</option>
+            <option value="ض">ض</option>
+            <option value="ط">ط</option>
+            <option value="ظ">ظ</option>
+            <option value="ع" SELECTED>ع</option>
+            <option value="غ">غ</option>
+            <option value="ف">ف</option>
+            <option value="ق">ق</option>
+            <option value="ك">ك</option>
+            <option value="ل">ل</option>
+            <option value="م">م</option>
+            <option value="ن">ن</option>
+            <option value="و">و</option>
+            <option value="ه">ه</option>
+            <option value="ي">ي</option>
+          </select>
+        </p>
+
+        <p class="kalima">
+          <label for="faa">فاء كلمة</label>
+          <select name="faa" id="faa" v-model="faa" @change="runSarf" >
+            <option value="ء">ء</option>
+            <option value="ب">ب</option>
+            <option value="ت">ت</option>
+            <option value="ث">ث</option>
+            <option value="ج">ج</option>
+            <option value="ح">ح</option>
+            <option value="خ">خ</option>
+            <option value="د">د</option>
+            <option value="ذ">ذ</option>
+            <option value="ر">ر</option>
+            <option value="ز">ز</option>
+            <option value="س">س</option>
+            <option value="ش">ش</option>
+            <option value="ص">ص</option>
+            <option value="ض">ض</option>
+            <option value="ط">ط</option>
+            <option value="ظ">ظ</option>es
+            <option value="ع">ع</option>
+            <option value="غ">غ</option>
+            <option value="ف" SELECTED>ف</option>
+            <option value="ق">ق</option>
+            <option value="ك">ك</option>
+            <option value="ل">ل</option>
+            <option value="م">م</option>
+            <option value="ن">ن</option>
+            <option value="و">و</option>
+            <option value="ه">ه</option>
+            <option value="ي">ي</option>
+          </select>
+        </p>
+      </div>
 
       <p class="kalima">
-        <label for="ayn">عين كلمة</label>
-        <select name="ayn" id="ayn" v-model="ayn" @change="runSarf">
-          <option value="ء">ء</option>
-          <option value="ب">ب</option>
-          <option value="ت">ت</option>
-          <option value="ث">ث</option>
-          <option value="ج">ج</option>
-          <option value="ح">ح</option>
-          <option value="خ">خ</option>
-          <option value="د">د</option>
-          <option value="ذ">ذ</option>
-          <option value="ر">ر</option>
-          <option value="ز">ز</option>
-          <option value="س">س</option>
-          <option value="ش">ش</option>
-          <option value="ص">ص</option>
-          <option value="ض">ض</option>
-          <option value="ط">ط</option>
-          <option value="ظ">ظ</option>
-          <option value="ع" SELECTED>ع</option>
-          <option value="غ">غ</option>
-          <option value="ف">ف</option>
-          <option value="ق">ق</option>
-          <option value="ك">ك</option>
-          <option value="ل">ل</option>
-          <option value="م">م</option>
-          <option value="ن">ن</option>
-          <option value="و">و</option>
-          <option value="ه">ه</option>
-          <option value="ي">ي</option>
-        </select>
+        <label for="mudaif">مضاعف</label>
+        <input type="checkbox" id="mudaif">
       </p>
 
-      <p class="kalima">
-        <label for="faa">فاء كلمة</label>
-        <select name="faa" id="faa" v-model="faa" @change="runSarf" >
-          <option value="ء">ء</option>
-          <option value="ب">ب</option>
-          <option value="ت">ت</option>
-          <option value="ث">ث</option>
-          <option value="ج">ج</option>
-          <option value="ح">ح</option>
-          <option value="خ">خ</option>
-          <option value="د">د</option>
-          <option value="ذ">ذ</option>
-          <option value="ر">ر</option>
-          <option value="ز">ز</option>
-          <option value="س">س</option>
-          <option value="ش">ش</option>
-          <option value="ص">ص</option>
-          <option value="ض">ض</option>
-          <option value="ط">ط</option>
-          <option value="ظ">ظ</option>es
-          <option value="ع">ع</option>
-          <option value="غ">غ</option>
-          <option value="ف" SELECTED>ف</option>
-          <option value="ق">ق</option>
-          <option value="ك">ك</option>
-          <option value="ل">ل</option>
-          <option value="م">م</option>
-          <option value="ن">ن</option>
-          <option value="و">و</option>
-          <option value="ه">ه</option>
-          <option value="ي">ي</option>
+      <p>
+        <label>Talilaat Ruleset Selection</label>
+        <select name="ruleset" id="ruleset">
+          <option value="mandatory" SELECTED>Mandatory Rules Only</option>
+          <option value="optional">Optional Rules Included</option>
+          <option value="disabled">Disable All Rules</option>
         </select>
       </p>
     </div>
 
-    <p class="kalima">
-      <label for="mudaif">مضاعف</label>
-      <input type="checkbox" id="mudaif">
-    </p>
-
-    <p>
-      <label>Talilaat Ruleset Selection</label>
-      <select name="ruleset" id="ruleset">
-        <option value="mandatory" SELECTED>Mandatory Rules Only</option>
-        <option value="optional">Optional Rules Included</option>
-        <option value="disabled">Disable All Rules</option>
-      </select>
-    </p>
+    <div class="results-section">
+      <Bab babname="باب تَفْعِيلَ - Form 2" :mushtaq=sarrafa />
+      <Bab babname="باب قَاتَلَ - Form 3" :mushtaq=qaatala />
+      <Bab babname="باب أَكْرَمَ - Form 4" :mushtaq=akrama />
+      <Bab babname="باب تَقَبَّلَ - Form 5" :mushtaq=taqabbala />
+      <Bab babname="باب تَقَابَلَ - Form 6" :mushtaq=taqaabala />
+      <Bab babname="باب إِنْفَطَرَ - Form 7" :mushtaq=infatara />
+      <Bab babname="باب إِجْتَنَبَ - Form 8" :mushtaq=ijtanaba />
+      <Bab babname="باب إِحْمَرَّ - Form 9" :mushtaq=ihmarra />
+      <Bab babname="باب إِسْتَنْصَرَ - Form 10" :mushtaq=istansara />
+      <Bab babname="باب إِخْشَوْشَنَ" :mushtaq=ikhshawshana />
+      <Bab babname="باب إِدْهَامَّ" :mushtaq=idhaamma />
+      <Bab babname="باب إِجْلَوَّذَ" :mushtaq=ijlawwadha />
+    </div>
   </div>
-  <Bab babname="باب تَفْعِيلَ - Form 2" :mushtaq=sarrafa />
-  <Bab babname="باب قَاتَلَ - Form 3" :mushtaq=qaatala />
-  <Bab babname="باب أَكْرَمَ - Form 4" :mushtaq=akrama />
-  <Bab babname="باب تَقَبَّلَ - Form 5" :mushtaq=taqabbala />
-  <Bab babname="باب تَقَابَلَ - Form 6" :mushtaq=taqaabala />
-  <Bab babname="باب إِنْفَطَرَ - Form 7" :mushtaq=infatara />
-  <Bab babname="باب إِجْتَنَبَ - Form 8" :mushtaq=ijtanaba />
-  <Bab babname="باب إِحْمَرَّ - Form 9" :mushtaq=ihmarra />
-  <Bab babname="باب إِسْتَنْصَرَ - Form 10" :mushtaq=istansara />
-  <Bab babname="باب إِخْشَوْشَنَ" :mushtaq=ikhshawshana />
-  <Bab babname="باب إِدْهَامَّ" :mushtaq=idhaamma />
-  <Bab babname="باب إِجْلَوَّذَ" :mushtaq=ijlawwadha />
 
 </template>
 
 <style scoped>
-h1 {
+h1, label {
   font-family: 'Amiri Quran', serif;
+  color: #333;
 }
 
 select, option {
   font-family: 'Amiri', serif;
   text-align: right;
-  font-size: 30px;
+  font-size: 1.2em; /* Adjusted font size */
+  padding: 8px; /* Added padding */
+  border: 1px solid #ccc; /* Added border */
+  border-radius: 4px; /* Added border radius */
+  background-color: #f9f9f9; /* Light background */
+  color: #333;
+  cursor: pointer; /* Indicate clickable */
+}
+
+select {
+  margin-left: 10px; /* Spacing for select */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.input-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 600px; /* Limit width for better readability */
 }
 
 .dropdown-container {
@@ -226,9 +264,61 @@ select, option {
   flex-direction: row;
   gap: 20px;
   justify-content: center;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
 }
 
 .dropdown-container .kalima {
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kalima label {
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.kalima input[type="checkbox"] {
+  transform: scale(1.2); /* Make checkbox slightly larger */
+  margin-left: 5px;
+}
+
+.results-section {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dropdown-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dropdown-container .kalima {
+    width: 80%; /* Adjust width for better alignment */
+    justify-content: center;
+  }
+
+  select, option {
+    font-size: 1em;
+  }
+
+  .container {
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .input-section {
+    gap: 15px;
+  }
+
+  .results-section {
+    grid-template-columns: 1fr; /* Single column on smaller screens */
+  }
 }
 </style>
