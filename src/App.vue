@@ -307,8 +307,8 @@ select {
 
 .results-section {
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
   justify-content: center;
   padding: 1rem 0;
@@ -369,7 +369,6 @@ select {
   }
 
   .results-section {
-    grid-template-columns: 1fr;
     gap: 1rem;
     width: 100%;
     padding: 0.5rem 0;
