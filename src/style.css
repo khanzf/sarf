@@ -165,7 +165,7 @@ p.gardan {
   background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 4rem;
+  padding: 4rem 8rem;
   border-radius: 12px;
   margin: 0.5rem 0;
   direction: rtl;
@@ -173,6 +173,8 @@ p.gardan {
   text-shadow: 0 1px 2px rgba(0,0,0,0.3);
   min-height: 120px;
   line-height: 1.8;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 @media (prefers-color-scheme: light) {
@@ -294,13 +296,15 @@ p.gardan {
   }
 
   p.gardan {
-    padding: 2.5rem;
+    padding: 2.5rem 4rem;
     margin: 0.3rem 0;
     font-size: clamp(18px, 4vw, 28px);
     min-height: 80px;
     line-height: 1.6;
     word-wrap: break-word;
     overflow-wrap: break-word;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   h3.bab {
@@ -332,9 +336,11 @@ p.gardan {
   
   p.gardan {
     font-size: 1.1rem;
-    padding: 2rem;
+    padding: 2rem 3rem;
     min-height: 70px;
     line-height: 1.5;
+    width: 100%;
+    box-sizing: border-box;
   }
   
   .dropdown-container .kalima label {
