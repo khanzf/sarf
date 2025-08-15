@@ -262,7 +262,7 @@ select {
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1600px;
   margin: 20px auto;
   padding: 20px;
   background: rgba(0, 0, 0, 0.3);
